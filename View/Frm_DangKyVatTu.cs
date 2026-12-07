@@ -223,8 +223,8 @@ namespace AutoWH.View
                 if (to < from) throw new InvalidOperationException("Case ngày đến phải lớn hơn hoặc bằng Case ngày từ.");
                 if (to - from + 1 > 35) throw new InvalidOperationException("Mỗi lần đăng ký tối đa 35 Case.");
                 int qty;
-                if (!int.TryParse(_quantity.Text.Trim(), out qty) || qty <= 0)
-                    throw new InvalidOperationException("Không xác định được số lượng vật tư trong một Case.");
+                if (!int.TryParse(_quantity.Text.Trim(), out qty) || qty <= 0 || qty > short.MaxValue)
+                    throw new InvalidOperationException("Số lượng mỗi Case phải nằm trong khoảng 1 đến 32767 theo kiểu dữ liệu SMALLINT của WH_HIS.");
                 _pending = BuildPreview(from, to, qty);
                 _preview.DataSource = _pending;
                 _saveButton.Enabled = _pending.Rows.Count > 0;
