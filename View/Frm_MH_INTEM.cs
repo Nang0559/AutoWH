@@ -29,10 +29,21 @@ namespace AutoWH.View
     {
         private static string EncodeBarcodePart(object value)
         {
+            string code = Convert.ToString(value).Trim().ToUpperInvariant();
+
+            // Một số bảng ngày/tháng/năm/CAS đã lưu sẵn ký tự mã hóa (A-Z).
+            // Giữ nguyên các ký tự này, không cố chuyển chúng thành số.
+            if (code.Length == 1 && code[0] >= 'A' && code[0] <= 'Z')
+                return code;
+
             int number;
-            if (!Int32.TryParse(Convert.ToString(value).Trim(), out number) || number < 0 || number > 35)
-                throw new InvalidOperationException("Mã quy đổi " + value + " nằm ngoài phạm vi một ký tự (0-35).");
-            return number <= 9 ? number.ToString(CultureInfo.InvariantCulture) : ((char)('A' + number - 10)).ToString();
+            if (!Int32.TryParse(code, NumberStyles.Integer, CultureInfo.InvariantCulture, out number) ||
+                number < 0 || number > 35)
+                throw new InvalidOperationException("Mã quy đổi " + value + " nằm ngoài phạm vi một ký tự (0-35 hoặc A-Z).");
+
+            return number <= 9
+                ? number.ToString(CultureInfo.InvariantCulture)
+                : ((char)('A' + number - 10)).ToString();
         }
         Sql.sqlserver provider = new Sql.sqlserver();
         public int Evnt;
