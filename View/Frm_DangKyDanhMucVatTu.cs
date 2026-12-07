@@ -3,6 +3,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
+using System.Globalization;
 
 namespace AutoWH.View
 {
@@ -132,7 +133,7 @@ namespace AutoWH.View
             {
                 using (var cn = new SqlConnection(_connectionString))
                 using (var cmd = new SqlCommand("SELECT ISNULL(MAX(Ma_Hoa),0)+1 FROM dbo.MODEL", cn))
-                { cn.Open(); _modelCode.Text = Convert.ToString(cmd.ExecuteScalar()); }
+                { cn.Open(); _modelCode.Text = Convert.ToString(EncodeCode(Convert.ToInt32(cmd.ExecuteScalar()))); }
             }
             catch { _modelCode.Clear(); }
         }
@@ -145,7 +146,7 @@ namespace AutoWH.View
                 using (var cmd = new SqlCommand("SELECT ISNULL(MAX(Ma_Hoa),0)+1 FROM dbo.SP_4 WHERE Model=@Model", cn))
                 {
                     cmd.Parameters.Add("@Model", SqlDbType.NChar, 20).Value = _modelForPart.Text.Trim();
-                    cn.Open(); _partCode.Text = Convert.ToString(cmd.ExecuteScalar());
+                    cn.Open(); _partCode.Text = EncodeCode(Convert.ToInt32(cmd.ExecuteScalar()));
                 }
             }
             catch { _partCode.Clear(); }
@@ -171,7 +172,7 @@ namespace AutoWH.View
                                 "INSERT INTO dbo.MODEL(Model,Ma_Hoa) VALUES(@Model,@Code); SELECT @Code;", cn, tx))
                             {
                                 cmd.Parameters.Add("@Model", SqlDbType.NChar, 20).Value = model;
-                                assignedCode = Convert.ToString(cmd.ExecuteScalar());
+                                assignedCode = EncodeCode(Convert.ToInt32(cmd.ExecuteScalar()));
                             }
                             tx.Commit();
                             _modelCode.Text = assignedCode;
@@ -221,6 +222,12 @@ namespace AutoWH.View
                 LoadData(); MessageBox.Show("Đã đăng ký Part No. Mã quy đổi trong Model " + model + ": " + assigned, "AutoWH");
             }
             catch (Exception ex) { Error("Không đăng ký được mã sản phẩm", ex); }
+        }
+
+        private static string EncodeCode(int number)
+        {
+            if (number < 0 || number > 35) throw new InvalidOperationException("Mã quy đổi phải nằm trong phạm vi 0-35 (một ký tự).");
+            return number <= 9 ? number.ToString(CultureInfo.InvariantCulture) : ((char)('A' + number - 10)).ToString();
         }
 
         private static void Error(string title, Exception ex)
