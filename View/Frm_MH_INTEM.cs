@@ -45,12 +45,59 @@ namespace AutoWH.View
                 ? number.ToString(CultureInfo.InvariantCulture)
                 : ((char)('A' + number - 10)).ToString();
         }
+        private CheckEdit chkManualLotNo;
+        private TextEdit txtManualLotNo;
+
+        private DateTime GetLotDate()
+        {
+            return chkManualLotNo != null && chkManualLotNo.Checked ? DateTime.Today : DtLotNo.DateTime.Date;
+        }
+
+        private string GetLotNoValue()
+        {
+            return chkManualLotNo != null && chkManualLotNo.Checked
+                ? (txtManualLotNo.Text ?? string.Empty).Trim()
+                : GetLotDate().ToString("dd/MM/yyyy", CultureInfo.InvariantCulture);
+        }
+
+        private void InitializeLotNoInput()
+        {
+            chkManualLotNo = new CheckEdit();
+            chkManualLotNo.Name = "chkManualLotNo";
+            chkManualLotNo.Text = "Tự nhập Lot No";
+            chkManualLotNo.Location = new Point(110, 174);
+            chkManualLotNo.Size = new Size(150, 22);
+            chkManualLotNo.CheckedChanged += (sender, args) =>
+            {
+                bool manual = chkManualLotNo.Checked;
+                DtLotNo.Visible = !manual;
+                txtManualLotNo.Visible = manual;
+                if (manual) txtManualLotNo.Focus();
+                else if (DtLotNo.EditValue == null) DtLotNo.EditValue = DateTime.Today;
+                DtLotNo_EditValueChanged(DtLotNo, EventArgs.Empty);
+                EventForm();
+            };
+
+            txtManualLotNo = new TextEdit();
+            txtManualLotNo.Name = "txtManualLotNo";
+            txtManualLotNo.Location = DtLotNo.Location;
+            txtManualLotNo.Size = DtLotNo.Size;
+            txtManualLotNo.Visible = false;
+            txtManualLotNo.TextChanged += (sender, args) => EventForm();
+
+            sidePanel6.Controls.Add(chkManualLotNo);
+            sidePanel6.Controls.Add(txtManualLotNo);
+            chkManualLotNo.BringToFront();
+            txtManualLotNo.BringToFront();
+        }
+
         Sql.sqlserver provider = new Sql.sqlserver();
         public int Evnt;
         private GridEditorCollection gridEditors;
         public Frm_MH_INTEM()
         {
             InitializeComponent();
+            InitializeLotNoInput();
             tx_CaseT_D.Tag = 1;
             tx_CaseN_Den.Tag = 2;
             tx_CaseT_D.Validating += new CancelEventHandler(lookUpEdit_Validating);
@@ -204,10 +251,13 @@ namespace AutoWH.View
 
         private void DtLotNo_EditValueChanged(object sender, EventArgs e)
         {
-            string NT = (DtLotNo.DateTime).ToString("MM/dd/yyyy");
+            if ((chkManualLotNo == null || !chkManualLotNo.Checked) && DtLotNo.EditValue == null) return;
+            DateTime lotDate = GetLotDate();
+            string dateSql = lotDate.ToString("yyyy/MM/dd", CultureInfo.InvariantCulture);
             string sql = "SELECT max(case_ngay)+1 from WH_HIS where model = '" + lup_Model.Text.Trim() + "' and part_no = '" + lup_MH.Text.Trim() +
-                "' and convert(int,SUBSTRING(Lot_no,4,2)) =  MONTH('"
-                + DtLotNo.DateTime.ToString("yyyy/MM/dd") + "') and  convert(int,SUBSTRING(Lot_no,7,4)) =  year('" + DtLotNo.DateTime.ToString("yyyy/MM/dd") + "') and  convert(int,SUBSTRING(Lot_no,1,2)) =  day('" + DtLotNo.DateTime.ToString("yyyy/MM/dd") + "')";
+                "' and convert(int,SUBSTRING(Lot_no,4,2)) = MONTH('" + dateSql +
+                "') and convert(int,SUBSTRING(Lot_no,7,4)) = year('" + dateSql +
+                "') and convert(int,SUBSTRING(Lot_no,1,2)) = day('" + dateSql + "')";
 
            
             string CNT = provider.ExecuteReader(provider.ConnectATWH,sql);
@@ -231,14 +281,14 @@ namespace AutoWH.View
             }
              sql = "SELECT max(convert(int,Ltrim(rtrim(substring(case_thang,1,CHARINDEX('-',case_thang,1)-1))))) + 1 from WH_HIS where model= '"
                 + lup_Model.Text.Trim() + "' and part_no = '" + lup_MH.Text.Trim() + "' and convert(int,SUBSTRING(Lot_no,4,2)) =  MONTH('" 
-                + DtLotNo.DateTime.ToString("yyyy/MM/dd") + "') and  convert(int,SUBSTRING(Lot_no,7,4)) =  year('" + DtLotNo.DateTime.ToString("yyyy/MM/dd") + "')";
+                + GetLotDate().ToString("yyyy/MM/dd", CultureInfo.InvariantCulture) + "') and  convert(int,SUBSTRING(Lot_no,7,4)) =  year('" + GetLotDate().ToString("yyyy/MM/dd", CultureInfo.InvariantCulture) + "')";
             string CAT = provider.ExecuteReader(provider.ConnectATWH,sql);
             if (CAT == null || CAT == "")
                 tx_CaseT_D.Text = "1";
             else
             tx_CasT_Tu.Text = CAT;
 
-            txt_Thang.Text = (DtLotNo.DateTime.Month).ToString();
+            txt_Thang.Text = GetLotDate().Month.ToString(CultureInfo.InvariantCulture);
             EventForm();
         }
 
@@ -1084,13 +1134,15 @@ namespace AutoWH.View
                     else if(c.GetType() == typeof(DevExpress.XtraEditors.DateEdit))
                     {
                         DevExpress.XtraEditors.DateEdit dg = (DevExpress.XtraEditors.DateEdit)c;
-                        if (dg.EditValue == null)
-                            simpleButton1.Enabled = false;
-                        else
+                        if (dg.Name == "DtLotNo")
                         {
-                            simpleButton1.Enabled = true;
-
+                            bool lotReady = chkManualLotNo != null && chkManualLotNo.Checked
+                                ? !string.IsNullOrWhiteSpace(txtManualLotNo.Text)
+                                : dg.EditValue != null;
+                            if (!lotReady) simpleButton1.Enabled = false;
                         }
+                        else if (dg.EditValue == null) simpleButton1.Enabled = false;
+                        else simpleButton1.Enabled = true;
                     }    
                 }));
                 
@@ -1133,9 +1185,9 @@ namespace AutoWH.View
             }
 
 
-            string N = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from NGAY where NGAY = " + DtLotNo.DateTime.Day + "");
-            string T = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from THANG where THANG = " + DtLotNo.DateTime.Month + "");
-            String Nam = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from NAM where NAM = " + DtLotNo.DateTime.Year + "");
+            string N = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from NGAY where NGAY = " + GetLotDate().Day + "");
+            string T = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from THANG where THANG = " + GetLotDate().Month + "");
+            String Nam = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from NAM where NAM = " + GetLotDate().Year + "");
             if (tx_CaseT_D.Text == null || tx_CaseT_D.Text == "")
             {
                 MessageBox.Show("Chưa đủ điều kiện ", "Thông Báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -1153,9 +1205,9 @@ namespace AutoWH.View
                     dr["Ma_Hoa"] = M_H; // or dr[0]="Mohammad";
                     dr["Model"] = lup_Model.Text.ToString();
                     dr["Part_no"] = lup_MH.Text.ToString();
-                    dr["Lot_no"] = DtLotNo.DateTime.ToString("MM/dd/yyyy");
+                    dr["Lot_no"] = GetLotNoValue();
 
-                    dr["Case_Thang"] = tx_CasT_Tu.Text + "-" + DtLotNo.DateTime.Month.ToString();
+                    dr["Case_Thang"] = tx_CasT_Tu.Text + "-" + GetLotDate().Month.ToString();
                     dr["Case_Ngay"] = i; // or dr[1]=24;
                     dr["SL"] = int.Parse(SL); // or dr[1]=24;
                     dr["KH"] = KH; // or dr[1]=24;
@@ -1200,12 +1252,16 @@ namespace AutoWH.View
                     item.EditValue = null;
                 }
             }
+            if (txtManualLotNo != null) txtManualLotNo.Text = string.Empty;
             var tex = this.Controls.OfType<Control>()
               .SelectMany(x => x.Controls.OfType<DevExpress.XtraEditors.TextEdit>());
             foreach (TextEdit item in tex)
             {
-                item.Text = string.Empty;
-                item.EditValue = null;
+                if (item.Name != "txtManualLotNo")
+                {
+                    item.Text = string.Empty;
+                    item.EditValue = null;
+                }
             }
         }
         private void simpleButton3_Click(object sender, EventArgs e)
@@ -1304,9 +1360,16 @@ namespace AutoWH.View
             }
                 
                
-            string N = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from NGAY where NGAY = " + DtLotNo.DateTime.Day + "");
-            string T = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from THANG where THANG = " + DtLotNo.DateTime.Month + "");
-            String Nam = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from NAM where NAM = " + DtLotNo.DateTime.Year + "");
+            if (chkManualLotNo.Checked && string.IsNullOrWhiteSpace(txtManualLotNo.Text))
+            {
+                MessageBox.Show("Vui lòng nhập Lot No.", "Thông Báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtManualLotNo.Focus();
+                return;
+            }
+
+            string N = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from NGAY where NGAY = " + GetLotDate().Day + "");
+            string T = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from THANG where THANG = " + GetLotDate().Month + "");
+            String Nam = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from NAM where NAM = " + GetLotDate().Year + "");
 
             if (tx_CasT_Tu.Text == null || tx_CasT_Tu.Text == "")
             {
@@ -1324,18 +1387,18 @@ namespace AutoWH.View
                     dr["Ma_Hoa"] = M_H; // or dr[0]="Mohammad";
                     dr["Model"] = lup_Model.Text.ToString();
                     dr["Part_no"] = lup_MH.Text.ToString();
-                    dr["Lot_no"] = DtLotNo.DateTime.ToString("dd/MM/yyyy");
+                    dr["Lot_no"] = GetLotNoValue();
 
-                    dr["Case_Thang"] = (int.Parse(tx_CasT_Tu.Text) + stt_ct).ToString() + "-" + DtLotNo.DateTime.Month.ToString();
+                    dr["Case_Thang"] = (int.Parse(tx_CasT_Tu.Text) + stt_ct).ToString() + "-" + GetLotDate().Month.ToString();
                     dr["Case_Ngay"] = i; // or dr[1]=24;
 
                     dr["SL"] = int.Parse(SL); // or dr[1]=24;
                     dr["KH"] = KH; // or dr[1]=24;
                     dt.Rows.Add(dr);
                     provider.ExecuteNonQuery(provider.ConnectATWH, "insert into WH_HIS ([Model],[Part_no],[Lot_no],[Case_Ngay],[Ma_Hoa] ,[Ngay_NHap],[PL_Status] ,[Case_Thang],[SL_Case]) values " +
-                                                                " ('" + lup_Model.Text.ToString().Trim() + "','" + lup_MH.Text.ToString().Trim() + "','" + DtLotNo.DateTime.ToString("dd/MM/yyyy") + "'," +
+                                                                " ('" + lup_Model.Text.ToString().Trim() + "','" + lup_MH.Text.ToString().Trim() + "','" + GetLotNoValue() + "'," +
                                                                 "'" + i + "','" + M_H + "','" + DateTime.Now.ToString("MM/dd/yyyy hh:mm:ss tt") + "','" + "IN CHUA DAN" + "'," +
-                                                                "'" + (int.Parse(tx_CasT_Tu.Text) + stt_ct).ToString().Trim() + "-" + DtLotNo.DateTime.Month.ToString() + "'," + int.Parse(SL) + ")");
+                                                                "'" + (int.Parse(tx_CasT_Tu.Text) + stt_ct).ToString().Trim() + "-" + GetLotDate().Month.ToString() + "'," + int.Parse(SL) + ")");
                     stt_ct = stt_ct + 1;
                 }
             }
