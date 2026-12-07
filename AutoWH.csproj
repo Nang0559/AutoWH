@@ -1,0 +1,393 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{77B823EF-FF16-411E-A63F-F5DDE0C76C70}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>AutoWH</RootNamespace>
+    <AssemblyName>AutoWH</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>\\192.168.200.1\fcc\003.DEPLOY\008.AutoWH\New\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Unc</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <UpdateUrl>\\192.168.200.1\fcc\003.DEPLOY\008.AutoWH\New\</UpdateUrl>
+    <CreateWebPageOnPublish>true</CreateWebPageOnPublish>
+    <WebPage>publish.htm</WebPage>
+    <ApplicationRevision>20</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>true</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>2C795ABA10D6B4C8157361830EE7D0FB78F611FC</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <ApplicationIcon>scope_9oj_icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>
+    </ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>
+    </StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.Charts.v22.2.Core, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.CodeParser.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.DataAccess.v22.2.UI, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Diagram.v22.2.Core, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Drawing.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.DataAccess.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Office.v22.2.Core, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Pdf.v22.2.Core, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.PivotGrid.v22.2.Core, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Printing.v22.2.Core, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.RichEdit.v22.2.Core, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.RichEdit.v22.2.Export, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Sparkline.v22.2.Core, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.Desktop.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Utils.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Utils.v22.2.UI, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Xpo.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraBars.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v22.2.UI, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v22.2.Wizard, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraDiagram.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraEditors.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraGauges.v22.2.Core, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraGrid.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraLayout.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraPrinting.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraReports.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v22.2.Extensions, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraRichEdit.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraScheduler.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraScheduler.v22.2.Core.Desktop, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraScheduler.v22.2.Core, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraTreeList.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraVerticalGrid.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.ManagedDataAccess, Version=4.122.1.0, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AUTOWH2DataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AUTOWH2DataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="ChoseEveroimentcs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ChoseEveroimentcs.Designer.cs">
+      <DependentUpon>ChoseEveroimentcs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Class1.cs" />
+    <Compile Include="DataStatus\PLStatus.cs" />
+    <Compile Include="Helpper.cs" />
+    <Compile Include="LayoutPrint\BCKHO.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LayoutPrint\BCKHO.Designer.cs">
+      <DependentUpon>BCKHO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LayoutPrint\DatePeriod.cs" />
+    <Compile Include="LayoutPrint\DatePeriodEdit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LayoutPrint\FrmIn.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LayoutPrint\FrmIn.Designer.cs">
+      <DependentUpon>FrmIn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LayoutPrint\F_Report.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="LayoutPrint\F_Report.Designer.cs">
+      <DependentUpon>F_Report.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LayoutPrint\RP_IN_BarCode.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LayoutPrint\RP_IN_BarCode.Designer.cs">
+      <DependentUpon>RP_IN_BarCode.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LayoutPrint\RP_IN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LayoutPrint\RP_IN.Designer.cs">
+      <DependentUpon>RP_IN.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LayoutPrint\SynStock.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="LayoutPrint\SynStock.Designer.cs">
+      <DependentUpon>SynStock.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LayoutPrint\TKKHO.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LayoutPrint\TKKHO.Designer.cs">
+      <DependentUpon>TKKHO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LayoutPrint\TKKHO_Grid.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LayoutPrint\TKKHO_Grid.Designer.cs">
+      <DependentUpon>TKKHO_Grid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainApp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainApp.Designer.cs">
+      <DependentUpon>MainApp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sql\sqlProvider.cs" />
+    <Compile Include="View\ChartStock.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\ChartStock.Designer.cs">
+      <DependentUpon>ChartStock.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\ChoseDate.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\ChoseDate.Designer.cs">
+      <DependentUpon>ChoseDate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\frm_DLKho.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\frm_DLKho.Designer.cs">
+      <DependentUpon>frm_DLKho.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\Frm_MH_INTEM.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\Frm_MH_INTEM.Designer.cs">
+      <DependentUpon>Frm_MH_INTEM.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\FR_IN_OUT_HIS.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\FR_IN_OUT_HIS.Designer.cs">
+      <DependentUpon>FR_IN_OUT_HIS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\PASSCODE.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\PASSCODE.Designer.cs">
+      <DependentUpon>PASSCODE.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\UF_ChangeQtySet.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\UF_ChangeQtySet.Designer.cs">
+      <DependentUpon>UF_ChangeQtySet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\UF_Code_For_Edit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\UF_Code_For_Edit.Designer.cs">
+      <DependentUpon>UF_Code_For_Edit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\Upopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\Upopup.Designer.cs">
+      <DependentUpon>Upopup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\WaitForm1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\WaitForm1.Designer.cs">
+      <DependentUpon>WaitForm1.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="ChoseEveroimentcs.resx">
+      <DependentUpon>ChoseEveroimentcs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LayoutPrint\BCKHO.resx">
+      <DependentUpon>BCKHO.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LayoutPrint\FrmIn.resx">
+      <DependentUpon>FrmIn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LayoutPrint\F_Report.resx">
+      <DependentUpon>F_Report.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LayoutPrint\RP_IN_BarCode.resx">
+      <DependentUpon>RP_IN_BarCode.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LayoutPrint\RP_IN.resx">
+      <DependentUpon>RP_IN.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LayoutPrint\SynStock.resx">
+      <DependentUpon>SynStock.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LayoutPrint\TKKHO.resx">
+      <DependentUpon>TKKHO.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LayoutPrint\TKKHO_Grid.resx">
+      <DependentUpon>TKKHO_Grid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainApp.resx">
+      <DependentUpon>MainApp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="View\ChartStock.resx">
+      <DependentUpon>ChartStock.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\ChoseDate.resx">
+      <DependentUpon>ChoseDate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\frm_DLKho.resx">
+      <DependentUpon>frm_DLKho.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\Frm_MH_INTEM.resx">
+      <DependentUpon>Frm_MH_INTEM.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FR_IN_OUT_HIS.resx">
+      <DependentUpon>FR_IN_OUT_HIS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\PASSCODE.resx">
+      <DependentUpon>PASSCODE.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\UF_ChangeQtySet.resx">
+      <DependentUpon>UF_ChangeQtySet.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\UF_Code_For_Edit.resx">
+      <DependentUpon>UF_Code_For_Edit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\Upopup.resx">
+      <DependentUpon>Upopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\WaitForm1.resx">
+      <DependentUpon>WaitForm1.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="AUTOWH2DataSet.xsc">
+      <DependentUpon>AUTOWH2DataSet.xsd</DependentUpon>
+    </None>
+    <None Include="AUTOWH2DataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>AUTOWH2DataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="AUTOWH2DataSet.xss">
+      <DependentUpon>AUTOWH2DataSet.xsd</DependentUpon>
+    </None>
+    <None Include="AutoWH_1_TemporaryKey.pfx" />
+    <None Include="AutoWH_TemporaryKey.pfx" />
+    <None Include="FVN.IT Nang.pfx" />
+    <None Include="packages.config" />
+    <None Include="Properties\app.manifest" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="scope_9oj_icon.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
