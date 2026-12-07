@@ -254,10 +254,22 @@ namespace AutoWH.View
             if ((chkManualLotNo == null || !chkManualLotNo.Checked) && DtLotNo.EditValue == null) return;
             DateTime lotDate = GetLotDate();
             string dateSql = lotDate.ToString("yyyy/MM/dd", CultureInfo.InvariantCulture);
-            string sql = "SELECT max(case_ngay)+1 from WH_HIS where model = '" + lup_Model.Text.Trim() + "' and part_no = '" + lup_MH.Text.Trim() +
-                "' and convert(int,SUBSTRING(Lot_no,4,2)) = MONTH('" + dateSql +
-                "') and convert(int,SUBSTRING(Lot_no,7,4)) = year('" + dateSql +
-                "') and convert(int,SUBSTRING(Lot_no,1,2)) = day('" + dateSql + "')";
+            string lotNoSql = GetLotNoValue().Replace("'", "''");
+            string sql;
+            if (chkManualLotNo != null && chkManualLotNo.Checked)
+            {
+                // Lot No tự nhập có thể có định dạng bất kỳ, vì vậy đối chiếu chính xác
+                // theo Lot No thay vì SUBSTRING/CONVERT như Lot No dạng ngày.
+                sql = "SELECT max(case_ngay)+1 from WH_HIS where model = '" + lup_Model.Text.Trim() +
+                    "' and part_no = '" + lup_MH.Text.Trim() + "' and Lot_no = '" + lotNoSql + "'";
+            }
+            else
+            {
+                sql = "SELECT max(case_ngay)+1 from WH_HIS where model = '" + lup_Model.Text.Trim() + "' and part_no = '" + lup_MH.Text.Trim() +
+                    "' and convert(int,SUBSTRING(Lot_no,4,2)) = MONTH('" + dateSql +
+                    "') and convert(int,SUBSTRING(Lot_no,7,4)) = year('" + dateSql +
+                    "') and convert(int,SUBSTRING(Lot_no,1,2)) = day('" + dateSql + "')";
+            }
 
            
             string CNT = provider.ExecuteReader(provider.ConnectATWH,sql);
@@ -279,9 +291,13 @@ namespace AutoWH.View
                 }
                 tx_CaseN_Den.Properties.DataSource = numbers;
             }
-             sql = "SELECT max(convert(int,Ltrim(rtrim(substring(case_thang,1,CHARINDEX('-',case_thang,1)-1))))) + 1 from WH_HIS where model= '"
-                + lup_Model.Text.Trim() + "' and part_no = '" + lup_MH.Text.Trim() + "' and convert(int,SUBSTRING(Lot_no,4,2)) =  MONTH('" 
-                + GetLotDate().ToString("yyyy/MM/dd", CultureInfo.InvariantCulture) + "') and  convert(int,SUBSTRING(Lot_no,7,4)) =  year('" + GetLotDate().ToString("yyyy/MM/dd", CultureInfo.InvariantCulture) + "')";
+             if (chkManualLotNo != null && chkManualLotNo.Checked)
+                sql = "SELECT max(convert(int,Ltrim(rtrim(substring(case_thang,1,CHARINDEX('-',case_thang,1)-1))))) + 1 from WH_HIS where model = '" +
+                    lup_Model.Text.Trim() + "' and part_no = '" + lup_MH.Text.Trim() + "' and Lot_no = '" + lotNoSql + "'";
+            else
+                sql = "SELECT max(convert(int,Ltrim(rtrim(substring(case_thang,1,CHARINDEX('-',case_thang,1)-1))))) + 1 from WH_HIS where model= '"
+                    + lup_Model.Text.Trim() + "' and part_no = '" + lup_MH.Text.Trim() + "' and convert(int,SUBSTRING(Lot_no,4,2)) = MONTH('" 
+                    + dateSql + "') and convert(int,SUBSTRING(Lot_no,7,4)) = year('" + dateSql + "')";
             string CAT = provider.ExecuteReader(provider.ConnectATWH,sql);
             if (CAT == null || CAT == "")
                 tx_CaseT_D.Text = "1";
