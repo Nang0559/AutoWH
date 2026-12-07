@@ -27,6 +27,13 @@ namespace AutoWH.View
 {
     public partial class Frm_MH_INTEM : DevExpress.XtraEditors.XtraUserControl
     {
+        private static string EncodeBarcodePart(object value)
+        {
+            int number;
+            if (!Int32.TryParse(Convert.ToString(value).Trim(), out number) || number < 0 || number > 35)
+                throw new InvalidOperationException("Mã quy đổi " + value + " nằm ngoài phạm vi một ký tự (0-35).");
+            return number <= 9 ? number.ToString(CultureInfo.InvariantCulture) : ((char)('A' + number - 10)).ToString();
+        }
         Sql.sqlserver provider = new Sql.sqlserver();
         public int Evnt;
         private GridEditorCollection gridEditors;
@@ -1129,7 +1136,7 @@ namespace AutoWH.View
 
                     CaseT = provider.ExecuteReader(provider.ConnectATWH, "slect MA_HOA from CAS where C_Ngay = " + i + "");
 
-                    M_H = lup_Model.EditValue.ToString() + lup_MH.EditValue.ToString() + N + T + Nam + CaseT.ToString();
+                    M_H = EncodeBarcodePart(lup_Model.EditValue) + EncodeBarcodePart(lup_MH.EditValue) + EncodeBarcodePart(Nam) + EncodeBarcodePart(T) + EncodeBarcodePart(N) + EncodeBarcodePart(CaseT);
                     DataRow dr = dt.NewRow();
 
                     dr["Ma_Hoa"] = M_H; // or dr[0]="Mohammad";
@@ -1300,7 +1307,7 @@ namespace AutoWH.View
                 for (int i = int.Parse(tx_CaseN_Tu.Text.ToString()); i <= int.Parse(tx_CaseN_Den.Text.ToString()); i++)
                 {
                     CaseT = provider.ExecuteReader(provider.ConnectATWH, "select MA_HOA from CAS where C_Ngay = " + i + "");
-                    M_H = lup_Model.EditValue.ToString() + lup_MH.EditValue.ToString() + Nam + T + N + CaseT.Trim().ToString();
+                    M_H = EncodeBarcodePart(lup_Model.EditValue) + EncodeBarcodePart(lup_MH.EditValue) + EncodeBarcodePart(Nam) + EncodeBarcodePart(T) + EncodeBarcodePart(N) + EncodeBarcodePart(CaseT);
                     DataRow dr = dt.NewRow();
 
                     dr["Ma_Hoa"] = M_H; // or dr[0]="Mohammad";
