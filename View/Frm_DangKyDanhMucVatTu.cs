@@ -179,6 +179,7 @@ namespace AutoWH.View
                         catch { tx.Rollback(); throw; }
                     }
                 }
+                string assigned = _modelCode.Text;
                 _newModel.Clear(); LoadData(); MessageBox.Show("Đã đăng ký Model. Mã quy đổi: " + assigned, "AutoWH");
             }
             catch (Exception ex) { Error("Không đăng ký được Model", ex); }
