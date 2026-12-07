@@ -1201,6 +1201,13 @@ namespace AutoWH.View
             }
 
 
+            if (chkManualLotNo.Checked && string.IsNullOrWhiteSpace(txtManualLotNo.Text))
+            {
+                MessageBox.Show("Vui lòng nhập Lot No.", "Thông Báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtManualLotNo.Focus();
+                return;
+            }
+
             string N = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from NGAY where NGAY = " + GetLotDate().Day + "");
             string T = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from THANG where THANG = " + GetLotDate().Month + "");
             String Nam = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from NAM where NAM = " + GetLotDate().Year + "");
@@ -1383,6 +1390,13 @@ namespace AutoWH.View
                 return;
             }
 
+            if (chkManualLotNo.Checked && string.IsNullOrWhiteSpace(txtManualLotNo.Text))
+            {
+                MessageBox.Show("Vui lòng nhập Lot No.", "Thông Báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtManualLotNo.Focus();
+                return;
+            }
+
             string N = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from NGAY where NGAY = " + GetLotDate().Day + "");
             string T = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from THANG where THANG = " + GetLotDate().Month + "");
             String Nam = provider.ExecuteReader(provider.ConnectATWH, "select Ma_Hoa from NAM where NAM = " + GetLotDate().Year + "");
@@ -1412,7 +1426,7 @@ namespace AutoWH.View
                     dr["KH"] = KH; // or dr[1]=24;
                     dt.Rows.Add(dr);
                     provider.ExecuteNonQuery(provider.ConnectATWH, "insert into WH_HIS ([Model],[Part_no],[Lot_no],[Case_Ngay],[Ma_Hoa] ,[Ngay_NHap],[PL_Status] ,[Case_Thang],[SL_Case]) values " +
-                                                                " ('" + lup_Model.Text.ToString().Trim() + "','" + lup_MH.Text.ToString().Trim() + "','" + GetLotNoValue() + "'," +
+                                                                " ('" + lup_Model.Text.ToString().Trim() + "','" + lup_MH.Text.ToString().Trim() + "','" + GetLotNoValue().Replace("'", "''") + "'," +
                                                                 "'" + i + "','" + M_H + "','" + DateTime.Now.ToString("MM/dd/yyyy hh:mm:ss tt") + "','" + "IN CHUA DAN" + "'," +
                                                                 "'" + (int.Parse(tx_CasT_Tu.Text) + stt_ct).ToString().Trim() + "-" + GetLotDate().Month.ToString() + "'," + int.Parse(SL) + ")");
                     stt_ct = stt_ct + 1;
