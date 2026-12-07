@@ -133,7 +133,7 @@ namespace AutoWH.View
             {
                 using (var cn = new SqlConnection(_connectionString))
                 using (var cmd = new SqlCommand("SELECT ISNULL(MAX(Ma_Hoa),0)+1 FROM dbo.MODEL", cn))
-                { cn.Open(); _modelCode.Text = Convert.ToString(EncodeCode(Convert.ToInt32(cmd.ExecuteScalar()))); }
+                { cn.Open(); _modelCode.Text = EncodeCode(Convert.ToInt32(cmd.ExecuteScalar())); }
             }
             catch { _modelCode.Clear(); }
         }
@@ -168,7 +168,7 @@ namespace AutoWH.View
                             using (var cmd = new SqlCommand(
                                 "IF EXISTS (SELECT 1 FROM dbo.MODEL WHERE RTRIM(LTRIM(Model))=@Model) THROW 50001, N'Model đã tồn tại.', 1; " +
                                 "DECLARE @Code int; SELECT @Code=ISNULL(MAX(Ma_Hoa),0)+1 FROM dbo.MODEL WITH (UPDLOCK,HOLDLOCK); " +
-                                "IF @Code>32767 THROW 50002, N'Đã vượt giới hạn mã SMALLINT.', 1; " +
+                                "IF @Code>35 THROW 50002, N'Đã hết mã một ký tự (tối đa 35 = Z).', 1; " +
                                 "INSERT INTO dbo.MODEL(Model,Ma_Hoa) VALUES(@Model,@Code); SELECT @Code;", cn, tx))
                             {
                                 cmd.Parameters.Add("@Model", SqlDbType.NChar, 20).Value = model;
@@ -203,7 +203,7 @@ namespace AutoWH.View
                             using (var cmd = new SqlCommand(
                                 "IF EXISTS (SELECT 1 FROM dbo.SP_4 WHERE Model=@Model AND RTRIM(LTRIM(Part_no))=@Part) THROW 50003, N'Part No đã tồn tại trong Model này.', 1; " +
                                 "DECLARE @Code int; SELECT @Code=ISNULL(MAX(Ma_Hoa),0)+1 FROM dbo.SP_4 WITH (UPDLOCK,HOLDLOCK) WHERE Model=@Model; " +
-                                "IF @Code>32767 THROW 50004, N'Đã vượt giới hạn mã SMALLINT cho Model này.', 1; " +
+                                "IF @Code>35 THROW 50004, N'Model này đã hết mã sản phẩm một ký tự (tối đa 35 = Z).', 1; " +
                                 "INSERT INTO dbo.SP_4(Model,Part_no,SL,Ma_Hoa,SL1,NHL) VALUES(@Model,@Part,@SL,@Code,@SL1,@NHL); SELECT @Code;", cn, tx))
                             {
                                 cmd.Parameters.Add("@Model", SqlDbType.NChar, 20).Value = model;
@@ -211,7 +211,7 @@ namespace AutoWH.View
                                 cmd.Parameters.Add("@SL", SqlDbType.SmallInt).Value = Decimal.ToInt16(_sl.Value);
                                 cmd.Parameters.Add("@SL1", SqlDbType.NChar, 20).Value = String.IsNullOrEmpty(sl1) ? (object)DBNull.Value : sl1;
                                 cmd.Parameters.Add("@NHL", SqlDbType.SmallDateTime).Value = _hasNhl.Checked ? (object)_nhl.Value.Date : DBNull.Value;
-                                _partCode.Text = Convert.ToString(cmd.ExecuteScalar());
+                                _partCode.Text = EncodeCode(Convert.ToInt32(cmd.ExecuteScalar()));
                             }
                             tx.Commit();
                         }
