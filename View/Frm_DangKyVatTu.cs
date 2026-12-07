@@ -278,7 +278,7 @@ namespace AutoWH.View
                     string caseCode = Convert.ToString(Scalar(connection, "SELECT Ma_Hoa FROM dbo.CAS WHERE C_NGAY=@Value", "@Value", caseDay));
                     if (String.IsNullOrWhiteSpace(caseCode))
                         throw new InvalidOperationException("Chưa khai báo mã CAS cho Case ngày " + caseDay + ".");
-                    string materialCode = modelCode.Trim() + partCode.Trim() + yearCode.Trim() + monthCode.Trim() + dayCode.Trim() + caseCode.Trim();
+                    string materialCode = EncodeCode(modelCode) + EncodeCode(partCode) + EncodeCode(yearCode) + EncodeCode(monthCode) + EncodeCode(dayCode) + EncodeCode(caseCode);
                     if (materialCode.Length > 20)
                         throw new InvalidOperationException("Mã vật tư tạo ra dài hơn 20 ký tự, không thể lưu vào WH_HIS.Ma_Hoa.");
                     var row = table.NewRow();
@@ -293,6 +293,15 @@ namespace AutoWH.View
                 }
             }
             return table;
+        }
+
+        // SQL lưu mã dạng số; barcode chuyển từng thành phần thành đúng một ký tự (0-9, A-Z).
+        private static string EncodeCode(string value)
+        {
+            int number;
+            if (!Int32.TryParse((value ?? String.Empty).Trim(), out number) || number < 0 || number > 35)
+                throw new InvalidOperationException("Mã quy đổi " + value + " nằm ngoài phạm vi một ký tự (0-35).");
+            return number <= 9 ? number.ToString(CultureInfo.InvariantCulture) : ((char)('A' + number - 10)).ToString();
         }
 
         private static object Scalar(SqlConnection connection, string sql, string parameter, object value)
