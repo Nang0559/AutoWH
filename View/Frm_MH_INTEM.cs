@@ -84,6 +84,11 @@ namespace AutoWH.View
             txtManualLotNo.Size = DtLotNo.Size;
             txtManualLotNo.Visible = false;
             txtManualLotNo.TextChanged += (sender, args) => EventForm();
+            txtManualLotNo.Leave += (sender, args) =>
+            {
+                if (!string.IsNullOrWhiteSpace(txtManualLotNo.Text))
+                    DtLotNo_EditValueChanged(DtLotNo, EventArgs.Empty);
+            };
 
             sidePanel6.Controls.Add(chkManualLotNo);
             sidePanel6.Controls.Add(txtManualLotNo);
