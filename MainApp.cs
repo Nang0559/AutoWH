@@ -229,5 +229,27 @@ namespace AutoWH
                 View.frm_DLKho.intansce.BringToFront();
             splashScreenManager1.CloseWaitForm();
         }
+
+        private void cmdRegisterMaterial_Click(object sender, EventArgs e)
+        {
+            splashScreenManager1.ShowWaitForm();
+            try
+            {
+                foreach (Control ctrl in div_container.Controls)
+                {
+                    ctrl.Dispose();
+                }
+
+                var screen = new View.Frm_DangKyVatTu();
+                screen.Dock = DockStyle.Fill;
+                div_container.Controls.Add(screen);
+                screen.BringToFront();
+            }
+            finally
+            {
+                splashScreenManager1.CloseWaitForm();
+            }
+        }
+
     }
 }
