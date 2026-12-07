@@ -132,7 +132,7 @@ namespace AutoWH.View
             {
                 using (var cn = new SqlConnection(_connectionString))
                 using (var cmd = new SqlCommand("SELECT ISNULL(MAX(Ma_Hoa),0)+1 FROM dbo.MODEL", cn))
-                { cn.Open(); _modelCode.Text = Convert.ToString(cmd.ExecuteScalar()); }
+                { cn.Open(); assignedCode = Convert.ToString(cmd.ExecuteScalar()); }
             }
             catch { _modelCode.Clear(); }
         }
@@ -177,7 +177,7 @@ namespace AutoWH.View
                         catch { tx.Rollback(); throw; }
                     }
                 }
-                _newModel.Clear(); LoadData(); MessageBox.Show("Đã đăng ký Model. Mã quy đổi: " + _modelCode.Text, "AutoWH");
+                _newModel.Clear(); LoadData(); MessageBox.Show("Đã đăng ký Model. Mã quy đổi: " + assigned, "AutoWH");
             }
             catch (Exception ex) { Error("Không đăng ký được Model", ex); }
         }
