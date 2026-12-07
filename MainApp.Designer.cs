@@ -46,6 +46,7 @@ namespace AutoWH
             this.cmdChangeQtySetting = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             this.cmdSynPrit_WMS = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             this.cmdRegisterMaterial = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            this.cmdRegisterMaster = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             this.fluentDesignFormControl1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl();
             this.splashScreenManager1 = new DevExpress.XtraSplashScreen.SplashScreenManager(this, typeof(global::AutoWH.View.WaitForm1), true, true);
             this.toastNotificationsManager1 = new DevExpress.XtraBars.ToastNotifications.ToastNotificationsManager(this.components);
@@ -120,6 +121,7 @@ namespace AutoWH
             // 
             this.accordionControlElement4.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] {
             this.cmdPrintMaker,
+            this.cmdRegisterMaster,
             this.cmdRegisterMaterial,
             this.cmdPrintHis});
             this.accordionControlElement4.Expanded = true;
@@ -133,6 +135,13 @@ namespace AutoWH
             this.cmdPrintMaker.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.cmdPrintMaker.Text = "Mã Hóa Và In Tem";
             this.cmdPrintMaker.Click += new System.EventHandler(this.cmdPrintMaker_Click);
+            // 
+            // cmdRegisterMaster
+            // 
+            this.cmdRegisterMaster.Name = "cmdRegisterMaster";
+            this.cmdRegisterMaster.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            this.cmdRegisterMaster.Text = "Đăng ký Model / Sản phẩm";
+            this.cmdRegisterMaster.Click += new System.EventHandler(this.cmdRegisterMaster_Click);
             // 
             // cmdRegisterMaterial
             // 
@@ -249,6 +258,7 @@ namespace AutoWH
         private DevExpress.XtraBars.Navigation.AccordionControlElement cmdChangeQtySetting;
         private DevExpress.XtraBars.Navigation.AccordionControlElement cmdSynPrit_WMS;
         private DevExpress.XtraBars.Navigation.AccordionControlElement cmdRegisterMaterial;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement cmdRegisterMaster;
         private DevExpress.XtraSplashScreen.SplashScreenManager splashScreenManager1;
         private DevExpress.XtraBars.ToastNotifications.ToastNotificationsManager toastNotificationsManager1;
         private System.Windows.Forms.NotifyIcon notifyIcon1;
