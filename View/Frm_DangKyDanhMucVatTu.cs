@@ -132,7 +132,7 @@ namespace AutoWH.View
             {
                 using (var cn = new SqlConnection(_connectionString))
                 using (var cmd = new SqlCommand("SELECT ISNULL(MAX(Ma_Hoa),0)+1 FROM dbo.MODEL", cn))
-                { cn.Open(); assignedCode = Convert.ToString(cmd.ExecuteScalar()); }
+                { cn.Open(); _modelCode.Text = Convert.ToString(cmd.ExecuteScalar()); }
             }
             catch { _modelCode.Clear(); }
         }
@@ -163,6 +163,7 @@ namespace AutoWH.View
                     {
                         try
                         {
+                            string assignedCode;
                             using (var cmd = new SqlCommand(
                                 "IF EXISTS (SELECT 1 FROM dbo.MODEL WHERE RTRIM(LTRIM(Model))=@Model) THROW 50001, N'Model đã tồn tại.', 1; " +
                                 "DECLARE @Code int; SELECT @Code=ISNULL(MAX(Ma_Hoa),0)+1 FROM dbo.MODEL WITH (UPDLOCK,HOLDLOCK); " +
@@ -170,9 +171,10 @@ namespace AutoWH.View
                                 "INSERT INTO dbo.MODEL(Model,Ma_Hoa) VALUES(@Model,@Code); SELECT @Code;", cn, tx))
                             {
                                 cmd.Parameters.Add("@Model", SqlDbType.NChar, 20).Value = model;
-                                _modelCode.Text = Convert.ToString(cmd.ExecuteScalar());
+                                assignedCode = Convert.ToString(cmd.ExecuteScalar());
                             }
                             tx.Commit();
+                            _modelCode.Text = assignedCode;
                         }
                         catch { tx.Rollback(); throw; }
                     }
