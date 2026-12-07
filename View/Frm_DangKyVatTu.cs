@@ -132,10 +132,19 @@ namespace AutoWH.View
                     _modelData = new DataTable();
                     adapter.Fill(_modelData);
                 }
-                _model.DataSource = _modelData;
+                // Set display/value members before binding to avoid an early
+                // SelectedIndexChanged event while SelectedValue is still a DataRowView.
                 _model.DisplayMember = "Model";
                 _model.ValueMember = "Ma_Hoa";
-                if (_model.Items.Count > 0) _model.SelectedIndex = 0;
+                _model.DataSource = _modelData;
+                if (_model.Items.Count > 0)
+                {
+                    _model.SelectedIndex = 0;
+                    // Binding can raise SelectedIndexChanged before SelectedValue is ready.
+                    // Explicitly load products after the binding has completed.
+                    LoadParts();
+                    UpdateDefaults();
+                }
             }
             catch (Exception ex)
             {
@@ -147,19 +156,27 @@ namespace AutoWH.View
         {
             _partNo.DataSource = null;
             _partData = new DataTable();
-            if (_model.SelectedValue == null || _model.SelectedValue is DataRowView) return;
+            if (_model.SelectedIndex < 0 || String.IsNullOrWhiteSpace(_model.Text)) return;
             try
             {
                 using (var connection = new SqlConnection(_connectionString))
-                using (var command = new SqlCommand("SELECT Ma_Hoa, LTRIM(RTRIM(Part_no)) AS Part_no FROM dbo.SP_4 WHERE Model = @Model ORDER BY Part_no", connection))
+                using (var command = new SqlCommand(
+                    "SELECT Ma_Hoa, LTRIM(RTRIM(Part_no)) AS Part_no " +
+                    "FROM dbo.SP_4 WHERE RTRIM(LTRIM(Model)) = @Model " +
+                    "ORDER BY Part_no", connection))
                 using (var adapter = new SqlDataAdapter(command))
                 {
                     command.Parameters.Add("@Model", SqlDbType.NChar, 20).Value = _model.Text.Trim();
                     adapter.Fill(_partData);
                 }
-                _partNo.DataSource = _partData;
                 _partNo.DisplayMember = "Part_no";
                 _partNo.ValueMember = "Ma_Hoa";
+                _partNo.DataSource = _partData;
+                if (_partData.Rows.Count == 0)
+                {
+                    _quantity.Clear();
+                    _saveButton.Enabled = false;
+                }
             }
             catch (Exception ex)
             {
