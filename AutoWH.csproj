@@ -230,6 +230,9 @@
     <Compile Include="View\frm_DLKho.Designer.cs">
       <DependentUpon>frm_DLKho.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\Frm_DangKyDanhMucVatTu.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="View\Frm_DangKyVatTu.cs">
       <SubType>UserControl</SubType>
     </Compile>
