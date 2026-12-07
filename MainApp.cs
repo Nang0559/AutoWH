@@ -230,6 +230,15 @@ namespace AutoWH
             splashScreenManager1.CloseWaitForm();
         }
 
+        private void cmdRegisterMaster_Click(object sender, EventArgs e)
+        {
+            foreach (Control ctrl in div_container.Controls) ctrl.Dispose();
+            var screen = new View.Frm_DangKyDanhMucVatTu();
+            screen.Dock = DockStyle.Fill;
+            div_container.Controls.Add(screen);
+            screen.BringToFront();
+        }
+
         private void cmdRegisterMaterial_Click(object sender, EventArgs e)
         {
             splashScreenManager1.ShowWaitForm();
